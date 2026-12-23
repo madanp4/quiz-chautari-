@@ -1,7 +1,8 @@
 set -e
 J=/usr/lib/android-sdk/platforms/android-23/android.jar
 rm -rf o assets;mkdir -p o/c assets/www;cp -r ../docs/index.html ../docs/data ../docs/img ../docs/icons ../docs/manifest.webmanifest assets/www/
-javac -nowarn --release 8 -cp $J -d o/c src/com/quizchautari/app/Main.java 2>&1 | grep -v "^warning\|^[0-9] warning" || true
+mkdir -p o/gen;aapt package -f -m -J o/gen -M AndroidManifest.xml -S res -I $J
+javac -nowarn --release 8 -cp $J -d o/c src/com/quizchautari/app/*.java o/gen/com/quizchautari/app/R.java 2>&1 | grep -v "^warning\|^[0-9] warning" || true
 dalvik-exchange --dex --min-sdk-version=24 --output=o/classes.dex o/c
 aapt package -f -M AndroidManifest.xml -S res -A assets -I $J -F o/a.apk
 (cd o && aapt add a.apk classes.dex >/dev/null)

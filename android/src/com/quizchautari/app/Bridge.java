@@ -1,0 +1,20 @@
+package com.quizchautari.app;
+import android.content.*;
+import android.os.Build;
+import android.speech.tts.*;
+import android.webkit.JavascriptInterface;
+import java.util.*;
+/** What the book may ask of the phone: share text, set the daily reminder, and read aloud. */
+class Bridge implements TextToSpeech.OnInitListener{
+ final Main a;TextToSpeech t;volatile boolean ok;
+ Bridge(Main m){a=m;try{t=new TextToSpeech(m,this);}catch(Exception e){}}
+ void js(final String s){a.runOnUiThread(new Runnable(){public void run(){if(a.w!=null)a.w.evaluateJavascript(s,null);}});}
+ public void onInit(int s){ok=s==TextToSpeech.SUCCESS&&t!=null;if(!ok)return;t.setSpeechRate(.9f);t.setOnUtteranceProgressListener(new UtteranceProgressListener(){public void onStart(String i){}public void onDone(String i){js("window.quizSpoken&&quizSpoken()");}public void onError(String i){js("window.quizSpoken&&quizSpoken()");}});js("window.quizVoices&&quizVoices()");}
+ Locale loc(String l){String[][] c=l.equals("ne")?new String[][]{{"ne","NP"},{"hi","IN"}}:new String[][]{{"en","US"}};if(ok)for(String[] x:c){Locale o=new Locale(x[0],x[1]);try{if(t.isLanguageAvailable(o)>=TextToSpeech.LANG_AVAILABLE)return o;}catch(Exception e){}}return null;}
+ @JavascriptInterface public String voice(String l){Locale o=loc(l);return o==null?"":o.getLanguage();}
+ @JavascriptInterface public boolean speak(String s,String l){Locale o=loc(l);if(o==null)return false;t.setLanguage(o);return t.speak(s.length()>3900?s.substring(0,3900):s,TextToSpeech.QUEUE_FLUSH,null,"q")==TextToSpeech.SUCCESS;}
+ @JavascriptInterface public void stop(){if(ok)t.stop();}
+ @JavascriptInterface public void share(final String s){a.runOnUiThread(new Runnable(){public void run(){Intent i=new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,s);try{a.startActivity(Intent.createChooser(i,null));}catch(ActivityNotFoundException e){}}});}
+ @JavascriptInterface public void remind(int h,int m,String x,String y){Remind.p(a).edit().putInt("h",h).putInt("m",m).putString("t",x).putString("x",y).apply();Remind.plan(a);if(h>=0&&Build.VERSION.SDK_INT>=33)a.runOnUiThread(new Runnable(){public void run(){String n="android.permission.POST_NOTIFICATIONS";if(a.checkSelfPermission(n)!=0)a.requestPermissions(new String[]{n},7);}});}
+ @JavascriptInterface public void done(String d){Remind.p(a).edit().putString("done",d).apply();}
+}
