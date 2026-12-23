@@ -6,7 +6,7 @@ A general knowledge quiz book that works as an app, in Nepali and English.
 
 - 13,140 multiple-choice questions in 12 chapters: Nepal, heritage, history, government, the world, science, maths, IT, sports, language, people and books, maps and flags
 - A five-minute daily journey, levels that grow a tree, badges and a weekly quiz
-- 20 games, from Bagh-Chal and quiz cricket to flags, word search and madal beats
+- 30 games, from Ludo, Bagh-Chal and Sudoku to penalty kicks, quiz cricket and madal beats
 - Tests, 50-question papers, review of missed questions, and your own chapters
 - Works offline once opened
 
@@ -30,4 +30,4 @@ To put it online, open **Settings > Pages**, choose **Deploy from a branch**, th
 
 ## A note on the questions
 
-The questions have not yet been checked by a subject expert. If you find a mistake, please open an issue.
+The maths answers have been worked out twice by separate programs, and the element, capital, currency and phone code answers were compared with a second source. The rest has not been checked by a subject expert. If you find a mistake, please open an issue.
