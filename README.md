@@ -8,7 +8,7 @@ A general knowledge quiz book that works as an app, in Nepali and English.
 - 2,208 short lessons that teach a few facts, then practise them in six ways; each lesson opens one of Nepal's 77 districts on your map
 - A wrong answer shows what your choice really belongs to
 - A five-minute daily journey, levels that grow a town, badges and a weekly quiz
-- 30 games, from Ludo, Bagh-Chal and Sudoku to penalty kicks, quiz cricket and madal beats
+- 38 games, from chess, carrom, Ludo and Bagh-Chal to basketball, penalty kicks, Dandi Biyo and kite fighting
 - Challenge a friend: the same ten questions travel inside a link, with no account needed
 - An offline teacher that explains answers and searches the whole book, with no internet and no AI
 - Festival quizzes with medals, a daily reminder, and questions read aloud
