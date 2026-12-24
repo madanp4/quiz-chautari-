@@ -1,13 +1,13 @@
-# क्विज चौतारी · Quiz Chautari
+# क्विजमाण्डू · Quizmandu
 
-<img src="icons/icon-512.png" width="120" alt="Quiz Chautari app icon">
+<img src="icons/icon-512.png" width="120" alt="Quizmandu app icon">
 
 A general knowledge quiz book that works as an app, in Nepali and English.
 
 - 13,190 multiple-choice questions in 12 chapters: Nepal, heritage, history, government, the world, science, maths, IT, sports, language, people and books, maps and flags
 - 2,208 short lessons that teach a few facts, then practise them in six ways; each lesson opens one of Nepal's 77 districts on your map
 - A wrong answer shows what your choice really belongs to
-- A five-minute daily journey, levels that grow a tree, badges and a weekly quiz
+- A five-minute daily journey, levels that grow a town, badges and a weekly quiz
 - 30 games, from Ludo, Bagh-Chal and Sudoku to penalty kicks, quiz cricket and madal beats
 - Challenge a friend: the same ten questions travel inside a link, with no account needed
 - An offline teacher that explains answers and searches the whole book, with no internet and no AI

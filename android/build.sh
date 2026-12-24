@@ -8,6 +8,6 @@ aapt package -f -M AndroidManifest.xml -S res -A assets -I $J -F o/a.apk
 (cd o && aapt add a.apk classes.dex >/dev/null)
 zipalign -f -p 4 o/a.apk o/b.apk
 [ -f quiz.keystore ]||{ echo "Put your signing key at android/quiz.keystore first";exit 1; }
-apksigner sign --ks quiz.keystore --ks-pass env:QUIZ_KEY_PASS --out "Quiz Chautari.apk" o/b.apk
-apksigner verify --verbose "Quiz Chautari.apk" | head -5
-aapt dump badging "Quiz Chautari.apk" | grep -E "^package|sdk|target|label=|launchable|icon-640|native"
+apksigner sign --ks quiz.keystore --ks-pass env:QUIZ_KEY_PASS --out "Quizmandu.apk" o/b.apk
+apksigner verify --verbose "Quizmandu.apk" | head -5
+aapt dump badging "Quizmandu.apk" | grep -E "^package|sdk|target|label=|launchable|icon-640|native"
