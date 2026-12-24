@@ -1,6 +1,6 @@
 {
- "name": "क्विज चौतारी · Quiz Chautari",
- "short_name": "Quiz Chautari",
+ "name": "क्विजमाण्डू · Quizmandu",
+ "short_name": "Quizmandu",
  "description": "General knowledge quiz book in Nepali and English",
  "lang": "ne",
  "id": "./",
@@ -8,8 +8,8 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#0f4a37",
- "theme_color": "#0f4a37",
+ "background_color": "#12397f",
+ "theme_color": "#12397f",
  "icons": [
   {
    "src": "icons/icon-192.png",
