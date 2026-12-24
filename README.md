@@ -5,7 +5,7 @@
 A general knowledge quiz book that works as an app, in Nepali and English.
 
 - 13,190 multiple-choice questions in 12 chapters: Nepal, heritage, history, government, the world, science, maths, IT, sports, language, people and books, maps and flags
-- 2,196 short lessons that teach a few facts, then practise them in six ways; each lesson opens one of Nepal's 77 districts on your map
+- 2,208 short lessons that teach a few facts, then practise them in six ways; each lesson opens one of Nepal's 77 districts on your map
 - A wrong answer shows what your choice really belongs to
 - A five-minute daily journey, levels that grow a tree, badges and a weekly quiz
 - 30 games, from Ludo, Bagh-Chal and Sudoku to penalty kicks, quiz cricket and madal beats

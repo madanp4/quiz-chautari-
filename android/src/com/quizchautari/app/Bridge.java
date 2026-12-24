@@ -16,5 +16,6 @@ class Bridge implements TextToSpeech.OnInitListener{
  @JavascriptInterface public void stop(){if(ok)t.stop();}
  @JavascriptInterface public void share(final String s){a.runOnUiThread(new Runnable(){public void run(){Intent i=new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,s);try{a.startActivity(Intent.createChooser(i,null));}catch(ActivityNotFoundException e){}}});}
  @JavascriptInterface public void remind(int h,int m,String x,String y){Remind.p(a).edit().putInt("h",h).putInt("m",m).putString("t",x).putString("x",y).apply();Remind.plan(a);if(h>=0&&Build.VERSION.SDK_INT>=33)a.runOnUiThread(new Runnable(){public void run(){String n="android.permission.POST_NOTIFICATIONS";if(a.checkSelfPermission(n)!=0)a.requestPermissions(new String[]{n},7);}});}
+ @JavascriptInterface public void save(final String n,final String t){a.runOnUiThread(new Runnable(){public void run(){a.out=t;try{a.startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE,n),2);}catch(ActivityNotFoundException e){a.out=null;}}});}
  @JavascriptInterface public void done(String d){Remind.p(a).edit().putString("done",d).apply();}
 }
